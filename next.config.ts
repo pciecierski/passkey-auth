@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Smaller Railway/runtime footprint: traced server bundle instead of full node_modules.
+  output: "standalone",
   eslint: {
     ignoreDuringBuilds: true,
   },

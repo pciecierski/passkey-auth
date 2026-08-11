@@ -1,7 +1,9 @@
 [build]
-builder = "nixpacks"
-buildCommand = "npm run build"
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
 
 [deploy]
-startCommand = "npm run start"
+startCommand = "sh ./scripts/start-production.sh"
 restartPolicyType = "on_failure"
+healthcheckPath = "/"
+healthcheckTimeout = 30
