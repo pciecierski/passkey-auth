@@ -8,8 +8,9 @@
   "scripts": {
     "prepare:prisma": "node scripts/prepare-prisma.mjs",
     "dev": "npm run prepare:prisma && prisma generate && prisma db push && next dev",
-    "build": "npm run prepare:prisma && prisma generate && next build",
-    "start": "npm run prepare:prisma && node scripts/ensure-database-url.mjs && prisma migrate deploy && next start",
+    "build": "npm run prepare:prisma && prisma generate && next build && node scripts/prepare-standalone.mjs",
+    "start": "sh ./scripts/start-production.sh",
+    "start:dev-server": "npm run prepare:prisma && node scripts/ensure-database-url.mjs && prisma migrate deploy && next start",
     "lint": "next lint",
     "test": "vitest run",
     "test:watch": "vitest",

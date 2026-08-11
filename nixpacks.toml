@@ -1,8 +1,9 @@
+# Fallback when Dockerfile is not used. Prefer the Dockerfile on Railway.
 [phases.install]
-cmds = ["npm ci --include=dev"]
+cmds = ["npm ci"]
 
 [phases.build]
-cmds = ["npm run build"]
+cmds = ["npm run build", "npm prune --omit=dev"]
 
 [start]
-cmd = "npm run start"
+cmd = "sh ./scripts/start-production.sh"
